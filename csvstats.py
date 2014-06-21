@@ -58,11 +58,16 @@ def format_stats(column, s):
 def main(argv=None):
     parser = argparse.ArgumentParser(description='Print statistics for numeric CSV columns.')
     parser.add_argument('file', help='path to a CSV file')
+    parser.add_argument('--column', help='only show this column')
     args = parser.parse_args(argv)
 
     fieldnames, rows = read_rows(args.file)
     print("rows: %d" % len(rows))
-    for column in numeric_columns(fieldnames, rows):
+    if args.column:
+        columns = [args.column]
+    else:
+        columns = numeric_columns(fieldnames, rows)
+    for column in columns:
         print(format_stats(column, stats(column_numbers(rows, column))))
 
 
