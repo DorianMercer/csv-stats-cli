@@ -2,7 +2,7 @@
 # csvstats - print simple statistics for a CSV file
 
 import csv
-import sys
+import argparse
 
 
 def read_rows(path):
@@ -50,14 +50,25 @@ def numeric_columns(fieldnames, rows):
     return cols
 
 
-def main():
-    path = sys.argv[1]
-    fieldnames, rows = read_rows(path)
+def format_stats(column, s):
+    return "%-12s count=%d sum=%.2f min=%.2f max=%.2f mean=%.2f" % (
+        column, s['count'], s['sum'], s['min'], s['max'], s['mean'])
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description='Print statistics for numeric CSV columns.')
+    parser.add_argument('file', help='path to a CSV file')
+    parser.add_argument('--column', help='only show this column')
+    args = parser.parse_args(argv)
+
+    fieldnames, rows = read_rows(args.file)
     print("rows: %d" % len(rows))
-    for column in numeric_columns(fieldnames, rows):
-        s = stats(column_numbers(rows, column))
-        print("%s: count=%d sum=%g min=%g max=%g mean=%g"
-              % (column, s['count'], s['sum'], s['min'], s['max'], s['mean']))
+    if args.column:
+        columns = [args.column]
+    else:
+        columns = numeric_columns(fieldnames, rows)
+    for column in columns:
+        print(format_stats(column, stats(column_numbers(rows, column))))
 
 
 if __name__ == '__main__':
