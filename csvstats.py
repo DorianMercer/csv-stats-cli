@@ -61,7 +61,11 @@ def main(argv=None):
     parser.add_argument('--column', help='only show this column')
     args = parser.parse_args(argv)
 
-    fieldnames, rows = read_rows(args.file)
+    try:
+        fieldnames, rows = read_rows(args.file)
+    except IOError:
+        print("could not read file: " + args.file)
+        return 1
     print("rows: %d" % len(rows))
     if args.column:
         columns = [args.column]
