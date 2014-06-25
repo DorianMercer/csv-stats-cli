@@ -10,3 +10,8 @@ A small command line tool that prints statistics for numeric columns in a CSV fi
 ## Test
 
     python test_csvstats.py
+
+
+## Example
+
+![csvstats terminal output](docs/screenshots/terminal.png)
