@@ -72,7 +72,11 @@ def main(argv=None):
     else:
         columns = numeric_columns(fieldnames, rows)
     for column in columns:
-        print(format_stats(column, stats(column_numbers(rows, column))))
+        s = stats(column_numbers(rows, column))
+        if s:
+            print(format_stats(column, s))
+        else:
+            print("%-12s no numeric values" % column)
 
 
 if __name__ == '__main__':
